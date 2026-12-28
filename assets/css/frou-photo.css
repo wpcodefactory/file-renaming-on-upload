@@ -1,0 +1,45 @@
+/* Rename Media Files: fields in the details of a photo. */
+.frou-ai-panel label,
+.froup-photo label {
+	display: block;
+	margin: 8px 0 0;
+}
+
+.frou-ai-panel label > span {
+	display: block;
+	margin-bottom: 3px;
+	color: #646970;
+}
+
+.frou-ai-panel input[type="text"],
+.frou-ai-panel textarea {
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0;
+}
+
+.frou-ai-panel p,
+.froup-photo p {
+	margin: 8px 0 0;
+}
+
+.frou-ai-panel .description {
+	font-size: 12px;
+}
+
+.frou-pro-badge {
+	display: inline-block;
+	padding: 0 8px;
+	border-radius: 10px;
+	background: var(--wp-admin-theme-color, #2271b1);
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 18px;
+	text-decoration: none;
+}
+
+.frou-pro-badge:hover,
+.frou-pro-badge:focus {
+	color: #fff;
+}

@@ -74,6 +74,7 @@ if ( ! function_exists( '\FROU\file_renaming_on_upload' ) ) {
 // Set transient on activation
 register_activation_hook( __FILE__, function(){
 	file_renaming_on_upload_autoload();
+	Plugin_Core::set_new_site_defaults();
 	set_transient( 'frou_activated_or_updated', true, 30 );
 });
 

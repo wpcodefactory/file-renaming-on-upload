@@ -68,8 +68,7 @@ if ( ! class_exists( 'FROU\Options\Advanced\Ignore_Empty_Extensions_Option' ) ) 
 					'name'           => $this->option_id,
 					'label'          => __( 'Ignore files with no extension', 'file-renaming-on-upload' ),
 					'desc'           => __( 'Does not rename files without extension', 'file-renaming-on-upload' ),
-					'desc_secondary' => __( 'If you have to upload files without extensions uncheck this option, but it may create unpredictable incompatibility issues with third party plugins and themes
-', 'file-renaming-on-upload' ),
+					'desc_secondary' => __( 'Other plugins use names without an extension for their own data. Turn this off only if you upload such files.', 'file-renaming-on-upload' ),
 					'default'        => 'on',
 					'type'           => 'checkbox',
 				),

@@ -78,7 +78,9 @@ if ( ! class_exists( 'FROU\Options\General\Permalink_Update_Option' ) ) {
 				return $filename;
 			}
 
-			$this->current_filename_modified = $filename;
+			if ( ! \FROU\Plugin_Core::get_instance()->only_naming ) {
+				$this->current_filename_modified = $filename;
+			}
 
 			return $filename;
 		}
@@ -147,7 +149,7 @@ if ( ! class_exists( 'FROU\Options\General\Permalink_Update_Option' ) ) {
 				array(
 					'name'            => $this->option_id,
 					'label'           => __( 'Update permalink', 'file-renaming-on-upload' ),
-					'desc'            => __( 'Update permalinks from new added attachment based on the filename structure', 'file-renaming-on-upload' ),					
+					'desc'            => __( 'The attachment page of a new photo gets the new name in its address too', 'file-renaming-on-upload' ),					
 					'default'         => 'off',
 					'type'            => 'checkbox',
 				),

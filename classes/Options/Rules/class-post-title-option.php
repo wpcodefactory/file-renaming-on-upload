@@ -96,7 +96,7 @@ if ( ! class_exists( 'FROU\Options\Rules\Post_Title_Option' ) ) {
 					'name'           => $this->option_id,
 					'label'          => __( 'Post title', 'file-renaming-on-upload' ),
 					'desc'           => __( 'Enables post title rule', 'file-renaming-on-upload' ) . ' - ' . '<strong>{' . $this->option_id . '}</strong>',
-					'desc_secondary' => __( 'Adds post title whenever it is possible', 'file-renaming-on-upload' ),
+					'desc_secondary' => __( 'The title of the page, post or product you upload the photo to. Photos uploaded in the media library have none.', 'file-renaming-on-upload' ),
 					'type'           => 'checkbox',
 					'default'        => 'on',
 				),
@@ -104,7 +104,7 @@ if ( ! class_exists( 'FROU\Options\Rules\Post_Title_Option' ) ) {
 					'name'           => 'use_filename_on_empty_title',
 					'desc'           => __( 'Use filename on empty title', 'file-renaming-on-upload' ),
 					/* translators: %s is replaced with the {filename} rule placeholder. */
-				'desc_secondary' => sprintf( __( 'If the post title is empty, it uses the same value from the %s rule.', 'file-renaming-on-upload' ), '<code>{filename}</code>' ),
+				'desc_secondary' => sprintf( __( 'Without a title, %s is used in its place. If your structure has both rules, the name then appears twice.', 'file-renaming-on-upload' ), '<code>{filename}</code>' ),
 					'type'           => 'checkbox',
 					'default'        => 'on',
 				),

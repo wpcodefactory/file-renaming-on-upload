@@ -121,13 +121,14 @@ if ( ! class_exists( 'FROU\Options\Rules\SiteURL_Option' ) ) {
 					'name'    => $this->option_id,
 					'label'   => __( 'Site URL', 'file-renaming-on-upload' ),
 					'desc'    => __( 'Enables site URL rule', 'file-renaming-on-upload' ) . ' - ' . '<strong>{' . $this->option_id . '}</strong>',
+					'desc_secondary' => __( 'Your site or brand name in every file name.', 'file-renaming-on-upload' ),
 					'type'    => 'checkbox',
 					'default' => 'on',
 				),
 
 				array(
 					'name'        => $this->option_siteurl_text,
-					'desc'        => __( 'The site URL (Change it the way you like)', 'file-renaming-on-upload' ),
+					'desc'        => __( 'The text to use. You can write your brand name here.', 'file-renaming-on-upload' ),
 					'type'        => 'text',
 					'placeholder' => $this->get_site_url(),
 					'default'     => $this->get_site_url(),

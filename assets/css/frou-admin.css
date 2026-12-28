@@ -1,0 +1,571 @@
+/**
+ * Rename Media Files - Admin CSS
+ *
+ * Loaded on the plugin's own screens only.
+ *
+ * @version 2.8.0
+ * @since   2.8.0
+ *
+ * @author WPFactory
+ */
+
+.frou {
+	--frou-accent: var(--wp-admin-theme-color, #2271b1);
+	--frou-line: #e0e0e0;
+	max-width: 1000px;
+}
+
+/* The bar at the top: as wide as the page, right under the admin bar. */
+.frou-header {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-inline-start: -20px;
+	padding: 14px 22px;
+	border-bottom: 1px solid #e0e0e0;
+	background: #fff;
+}
+
+.frou-header img {
+	flex: none;
+	width: 40px;
+	height: 40px;
+}
+
+.frou-header__name {
+	flex: 1;
+	min-width: 0;
+}
+
+.frou-header__name h1,
+.frou-header__name a {
+	display: block;
+	margin: 0;
+	padding: 0;
+	color: #1d2327;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+	text-decoration: none;
+}
+
+.frou-header__name a:hover {
+	color: var(--wp-admin-theme-color, #2271b1);
+}
+
+.frou-header__name span {
+	display: block;
+	color: #646970;
+	font-size: 12px;
+	line-height: 1.5;
+}
+
+.frou-header__links {
+	display: flex;
+	flex: none;
+	gap: 20px;
+}
+
+.frou-header__links a {
+	text-decoration: none;
+}
+
+.frou-header__links a:hover {
+	text-decoration: underline;
+}
+
+.update-nag ~ .frou-header {
+	margin-top: 15px;
+}
+
+.frou-header + .frou {
+	margin-top: 20px;
+}
+
+@media screen and (max-width: 782px) {
+
+	.frou-header {
+		flex-wrap: wrap;
+		margin-inline-start: -10px;
+		padding: 12px 10px;
+	}
+
+	.frou-header__links {
+		box-sizing: border-box;
+		flex-basis: 100%;
+		padding-inline-start: 54px;
+	}
+}
+
+/* Cards. */
+.frou-card {
+	margin: 0 0 20px;
+	border: 1px solid var(--frou-line);
+	border-radius: 8px;
+	background: #fff;
+}
+
+.frou-card__head {
+	padding: 16px 24px;
+	border-bottom: 1px solid var(--frou-line);
+}
+
+.frou-card__head h2 {
+	margin: 0;
+	font-size: 15px;
+	line-height: 1.4;
+}
+
+.frou-card__head p {
+	max-width: 760px;
+	margin: 6px 0 0;
+	color: #50575e;
+}
+
+.frou-card .form-table {
+	margin: 0;
+}
+
+.frou-card .form-table th {
+	width: 220px;
+	padding: 18px 16px 18px 24px;
+	font-weight: 500;
+}
+
+.frou-card .form-table td {
+	padding: 14px 24px 14px 0;
+}
+
+.frou-card .form-table tr + tr > * {
+	border-top: 1px solid #f0f0f0;
+}
+
+.frou-card .form-table p.description {
+	margin: 6px 0 0;
+	font-size: 13px;
+}
+
+/* The list of possible options, next to a field that is only in Pro. */
+.frou-card select:disabled ~ em {
+	display: block;
+	margin-top: 6px;
+	color: #646970;
+}
+
+/* Options that are only in Pro. */
+.frou .frou-pro-badge {
+	display: inline-block;
+	margin-inline-start: 6px;
+	padding: 0 8px;
+	border-radius: 10px;
+	background: var(--frou-accent);
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 18px;
+	text-decoration: none;
+	vertical-align: 1px;
+}
+
+.frou-card.is-pro {
+	border-color: var(--frou-accent);
+}
+
+.frou-card.is-pro .frou-card__head {
+	border-radius: 7px 7px 0 0;
+	background: #f0f6fc;
+	background: color-mix(in srgb, var(--frou-accent) 7%, #fff);
+}
+
+.frou-card__head:has(.frou-pro-button) {
+	position: relative;
+	padding-inline-end: 190px;
+}
+
+.frou-card__head .frou-pro-button {
+	position: absolute;
+	top: 10px;
+	inset-inline-end: 24px;
+	min-height: 32px;
+	line-height: 30px;
+}
+
+/* A box next to the settings. */
+.frou:has(.has-pro-box) {
+	max-width: 1320px;
+}
+
+.frou-layout.has-pro-box {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 280px;
+	gap: 20px;
+	align-items: start;
+}
+
+.frou-layout.has-pro-box > .metabox-holder {
+	grid-row: 1;
+	grid-column: 1;
+	min-width: 0;
+}
+
+.frou-pro-box {
+	position: sticky;
+	top: 52px;
+	grid-row: 1;
+	grid-column: 2;
+	padding: 20px 24px 24px;
+	border-top: 4px solid var(--frou-accent);
+}
+
+.frou-pro-box h2 {
+	margin: 0 0 12px;
+	font-size: 16px;
+}
+
+.frou-pro-box ul {
+	margin: 0 0 16px;
+}
+
+.frou-pro-box li {
+	position: relative;
+	margin: 0 0 10px;
+	padding-inline-start: 24px;
+	line-height: 1.45;
+}
+
+.frou-pro-box li::before {
+	content: "\f147";
+	position: absolute;
+	top: 0;
+	inset-inline-start: 0;
+	color: var(--frou-accent);
+	font: 20px/1 dashicons;
+}
+
+@media screen and (max-width: 1200px) {
+
+	.frou-layout.has-pro-box {
+		display: block;
+	}
+
+	.frou-pro-box {
+		position: static;
+	}
+
+	.frou-pro-box ul {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		column-gap: 24px;
+	}
+}
+
+/* Fields. */
+.frou .regular-text {
+	width: 100%;
+	max-width: 460px;
+}
+
+/* Yes or no. It is a normal checkbox. */
+.frou .form-table input[type="checkbox"].checkbox {
+	position: relative;
+	box-sizing: border-box;
+	width: 36px;
+	min-width: 36px;
+	height: 20px;
+	margin: 4px 0;
+	border: 1px solid #757575;
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: none;
+	transition: background-color 0.15s, border-color 0.15s;
+}
+
+.frou .form-table input[type="checkbox"].checkbox::before {
+	content: "";
+	position: absolute;
+	top: 3px;
+	left: 3px;
+	float: none;
+	width: 12px;
+	height: 12px;
+	margin: 0;
+	border-radius: 50%;
+	background: #757575;
+	transition: transform 0.15s;
+}
+
+.frou .form-table input[type="checkbox"].checkbox:checked {
+	border-color: var(--frou-accent);
+	background: var(--frou-accent);
+}
+
+.frou .form-table input[type="checkbox"].checkbox:checked::before {
+	background: #fff;
+	transform: translateX(16px);
+}
+
+.rtl .frou .form-table input[type="checkbox"].checkbox::before {
+	right: 3px;
+	left: auto;
+}
+
+.rtl .frou .form-table input[type="checkbox"].checkbox:checked::before {
+	transform: translateX(-16px);
+}
+
+.frou .form-table input[type="checkbox"].checkbox:focus-visible {
+	outline: 2px solid var(--frou-accent);
+	outline-offset: 2px;
+}
+
+.frou .form-table input[type="checkbox"].checkbox:disabled {
+	opacity: 0.45;
+}
+
+/* Buttons that stay in view. */
+.frou .frou-actions {
+	position: sticky;
+	z-index: 10;
+	bottom: 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 12px 0;
+	background: #f0f0f1;
+	box-shadow: 0 -1px 0 var(--frou-line);
+}
+
+.frou .frou-actions .button {
+	margin: 0;
+}
+
+/* Lists. */
+.frou-card > summary {
+	padding: 14px 24px;
+	font-size: 15px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.frou-card > .description {
+	margin: 0;
+	padding: 0 24px 14px;
+}
+
+.frou form > .description + .frou-card {
+	margin-top: 20px;
+}
+
+.frou-card > .widefat {
+	border-width: 1px 0 0;
+	border-color: var(--frou-line);
+	border-radius: 0 0 8px 8px;
+	box-shadow: none;
+}
+
+.frou-card > .widefat td {
+	padding: 10px 24px;
+}
+
+.frou-table {
+	overflow: hidden;
+	border-color: var(--frou-line);
+	border-collapse: separate;
+	border-radius: 8px;
+	box-shadow: none;
+}
+
+.frou-table td {
+	vertical-align: middle;
+}
+
+@media screen and (max-width: 782px) {
+
+	.frou-card__head {
+		padding: 14px 16px;
+	}
+
+	.frou-card .form-table th {
+		width: auto;
+		padding: 14px 16px 4px;
+	}
+
+	.frou-card .form-table td {
+		padding: 4px 16px 14px;
+	}
+
+	.frou-card .form-table tr > td {
+		border-top: 0 !important;
+	}
+
+	.frou-card__head:has(.frou-pro-button) {
+		padding-inline-end: 16px;
+	}
+
+	.frou-card__head .frou-pro-button {
+		position: static;
+		margin-top: 10px;
+	}
+
+	.frou-pro-box ul {
+		display: block;
+	}
+
+	.frou-table thead {
+		display: none;
+	}
+}
+
+/* The sections, in the second row of the bar. */
+.frou-header:has(.frou-tabs) {
+	flex-wrap: wrap;
+	padding-bottom: 0;
+}
+
+.frou-header .frou-tabs {
+	display: flex;
+	flex-basis: 100%;
+	flex-wrap: wrap;
+	gap: 0 24px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.frou-header .nav-tab {
+	float: none;
+	margin: 0;
+	padding: 10px 2px;
+	border: 0;
+	border-bottom: 3px solid transparent;
+	background: none;
+	color: #50575e;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 1.5;
+}
+
+.frou-header .nav-tab:hover,
+.frou-header .nav-tab-active {
+	color: #1d2327;
+}
+
+.frou-header .nav-tab-active {
+	border-bottom-color: var(--wp-admin-theme-color, #2271b1);
+}
+
+.frou-header .nav-tab:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, #2271b1);
+	outline-offset: -2px;
+	box-shadow: none;
+}
+
+.frou .metabox-holder {
+	padding-top: 0;
+}
+
+/* Fields. */
+.frou .form-table td fieldset label {
+	margin: 0 !important;
+}
+
+.frou .form-table td fieldset > label:has(> .checkbox) {
+	position: relative;
+	display: block;
+	padding-inline-start: 46px;
+	line-height: 28px;
+}
+
+.frou .form-table td fieldset > label > input[type="checkbox"].checkbox {
+	position: absolute;
+	top: 0;
+	inset-inline-start: 0;
+}
+
+.frou .form-table td fieldset > label:has(> .checkbox) + br {
+	display: none;
+}
+
+.frou .desc_secondary {
+	margin-top: 4px;
+	color: #646970;
+}
+
+.frou .form-table textarea {
+	width: 100%;
+	max-width: 460px;
+}
+
+.frou select[multiple] {
+	width: 100%;
+	max-width: 460px;
+	min-height: 130px;
+}
+
+.frou-title-field {
+	color: #1d2327;
+	font-weight: 600;
+}
+
+.frou .form-table tr:has(> th:empty) > * {
+	border-top: 0;
+}
+
+.frou .form-table tr:has(> th:empty) > td {
+	padding-top: 0;
+}
+
+.frou-example {
+	max-width: 640px;
+	margin-top: 14px;
+	padding: 12px 16px;
+	border-inline-start: 3px solid var(--frou-accent);
+	background: #f6f7f7;
+	line-height: 1.8;
+	overflow-wrap: anywhere;
+}
+
+/* Progress. */
+.frou .progress_bar_field .bar {
+	position: relative;
+	overflow: hidden;
+	max-width: 460px;
+	height: 28px;
+	border-radius: 14px;
+	background: #e0e0e0;
+}
+
+.frou .progress_bar_field .percent-fill {
+	width: 0;
+	height: 100%;
+	background: #b8e6bf;
+	transition: width 0.4s;
+}
+
+.frou .progress_bar_field .values {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	justify-content: space-between;
+	padding: 0 14px;
+	color: #1d2327;
+	font-weight: 600;
+	line-height: 28px;
+}
+
+@media screen and (max-width: 782px) {
+
+	.frou-header .frou-tabs {
+		gap: 0 18px;
+	}
+
+	.frou .form-table th:empty {
+		display: none;
+	}
+
+	.frou .form-table tr:has(> th:empty) > td {
+		padding-top: 4px;
+	}
+}

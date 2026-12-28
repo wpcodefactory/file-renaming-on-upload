@@ -165,7 +165,7 @@ if ( ! class_exists( 'FROU\Options\Rules\Filename_Option' ) ) {
 			$max_length = $this->get_option( $this->option_truncate );
 
 			$filename                                              = $filename_infs['structure']['translation']['filename'];
-			$filename_shortened                                    = substr( $filename, 0, $max_length );
+			$filename_shortened                                    = function_exists( 'mb_strcut' ) ? mb_strcut( $filename, 0, $max_length, 'UTF-8' ) : substr( $filename, 0, $max_length );
 			$filename_infs['structure']['translation']['filename'] = $filename_shortened;
 
 			return $filename_infs;
@@ -333,12 +333,12 @@ if ( ! class_exists( 'FROU\Options\Rules\Filename_Option' ) ) {
 			}
 			$filename = $filename_infs['structure']['translation']['filename'];
 			$function = $this->get_option( $this->option_accent_conversion_method, 'remove_accents' );
-			if ( function_exists( $function ) ) {
+			if ( in_array( $function, array( 'remove_accents', 'transliterator_transliterate' ), true ) && function_exists( $function ) ) {
 				$function_info = array(
 					'remove_accents'               => array( 'params' => array( $filename ) ),
 					'transliterator_transliterate' => array( 'params' => array( 'Any-Latin; Latin-ASCII;', $filename ) ),
 				);
-				$filename      = call_user_func_array( $this->get_option( $this->option_accent_conversion_method, 'remove_accents' ), $function_info[ $function ]['params'] );
+				$filename      = call_user_func_array( $function, $function_info[ $function ]['params'] );
 			}
 			$filename_infs['structure']['translation']['filename'] = $filename;
 			return $filename_infs;
@@ -361,6 +361,7 @@ if ( ! class_exists( 'FROU\Options\Rules\Filename_Option' ) ) {
 					'name'    => $this->option_id,
 					'label'   => __( 'Filename', 'file-renaming-on-upload' ),
 					'desc'    => __( 'Enables filename rule', 'file-renaming-on-upload' ) . ' - ' . '<strong>{' . $this->option_id . '}</strong>',
+					'desc_secondary' => __( 'The name the file has on your computer, cleaned up with the choices below.', 'file-renaming-on-upload' ),
 					'type'    => 'checkbox',
 					'default' => 'on',
 				),
@@ -377,25 +378,25 @@ if ( ! class_exists( 'FROU\Options\Rules\Filename_Option' ) ) {
 						$this->option_convert_lowercase => $this->option_convert_lowercase,
 					),
 					'options' => array(
-						$this->option_convert_accents   => '<strong>' . __( 'Characters', 'file-renaming-on-upload' ) . '</strong>' . ' - ' . __( 'Converts special characters by their ASCII replacement, fixing accents and some other special characters', 'file-renaming-on-upload' ),
-						$this->option_convert_lowercase => '<strong>' . __( 'Lowercase', 'file-renaming-on-upload' ) . '</strong>' . ' - ' . __( 'Converts all filename characters to lowercase', 'file-renaming-on-upload' ),
-						$this->option_convert_posttitle => '<strong>' . __( 'Post title', 'file-renaming-on-upload' ) . '</strong>' . ' - ' . __( 'Converts filename to post title whenever it is possible', 'file-renaming-on-upload' ),
+						$this->option_convert_accents   => '<strong>' . __( 'Characters', 'file-renaming-on-upload' ) . '</strong>' . ' - ' . __( 'Changes letters with accents into plain letters, for example "café" into "cafe"', 'file-renaming-on-upload' ),
+						$this->option_convert_lowercase => '<strong>' . __( 'Lowercase', 'file-renaming-on-upload' ) . '</strong>' . ' - ' . __( 'Makes all letters small', 'file-renaming-on-upload' ),
+						$this->option_convert_posttitle => '<strong>' . __( 'Post title', 'file-renaming-on-upload' ) . '</strong>' . ' - ' . __( 'Uses the title of the page or product instead of the file name, when there is one', 'file-renaming-on-upload' ),
 					),
 				),
 				array(
 					'name'    => $this->option_convert_to_dash_chars,
-					'desc'    => __( 'Besides whitespaces, converts the following characters to a dash', 'file-renaming-on-upload' ) . ' ' . __( '(space separated).', 'file-renaming-on-upload' ),
+					'desc'    => __( 'Spaces become a dash. These characters too', 'file-renaming-on-upload' ) . ' ' . __( '(put a space between them).', 'file-renaming-on-upload' ),
 					'type'    => 'text',
 					'default' => '_',
 				),
 				array(
 					'name'    => $this->option_accent_conversion_method,
-					'desc'    => __( 'Character conversion method.', 'file-renaming-on-upload' ),
+					'desc'    => __( 'How accents are changed. Try the other one if letters of your language come out wrong.', 'file-renaming-on-upload' ),
 					'default' => 'remove_accents',
 					'options' => array(
-						'remove_accents'               => __( 'Remove Accents: remove_accents()', 'file-renaming-on-upload' ),
+						'remove_accents'               => __( 'WordPress (recommended)', 'file-renaming-on-upload' ),
 						/* translators: %s is an optional "Disabled on the server" notice appended when the Transliterator extension is unavailable. */
-					'transliterator_transliterate' => sprintf( __( 'Transliterator: transliterate()%s', 'file-renaming-on-upload' ), ! function_exists( 'transliterator_transliterate' ) ? ' - ' . __( 'Disabled on the server', 'file-renaming-on-upload' ) : '' )
+					'transliterator_transliterate' => sprintf( __( 'PHP Transliterator, also for Greek, Cyrillic and other alphabets%s', 'file-renaming-on-upload' ), ! function_exists( 'transliterator_transliterate' ) ? ' - ' . __( 'not available on your server', 'file-renaming-on-upload' ) : '' )
 					),
 					'type'    => 'select',
 				),
@@ -409,8 +410,8 @@ if ( ! class_exists( 'FROU\Options\Rules\Filename_Option' ) ) {
 					'type'    => 'radio',
 					'default' => $this->option_remove_non_ascii_characters,
 					'options' => array(
-						$this->option_remove_non_ascii_characters => __( 'All non ASCII characters', 'file-renaming-on-upload' ),
-						$this->option_remove_specific_characters  => __( 'Specific characters', 'file-renaming-on-upload' ),
+						$this->option_remove_non_ascii_characters => __( 'Everything except plain letters, digits and signs (recommended)', 'file-renaming-on-upload' ),
+						$this->option_remove_specific_characters  => __( 'Only these characters', 'file-renaming-on-upload' ),
 					),
 				),
 				array(
@@ -425,7 +426,7 @@ if ( ! class_exists( 'FROU\Options\Rules\Filename_Option' ) ) {
 				),
 				array(
 					'name'    => $this->option_truncate,
-					'desc'    => __( 'Max length of a filename. Leave it empty if you do not want to use this feature.', 'file-renaming-on-upload' ),
+					'desc'    => __( 'Longest length of {filename}. Leave it empty for no limit.', 'file-renaming-on-upload' ),
 					'default' => '',
 					'min'     => 0,
 					'step'    => '1',

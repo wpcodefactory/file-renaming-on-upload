@@ -14,6 +14,7 @@ use FROU\Admin_Pages\Sections\General_Section;
 use FROU\Admin_Pages\Sections\Add_Section;
 use FROU\Admin_Pages\Sections\Remove_Section;
 use FROU\Admin_Pages\Sections\Url_Section;
+use FROU\Assets;
 use FROU\Plugin_Core;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -41,6 +42,15 @@ if ( ! class_exists( 'FROU\Admin_Pages\Settings_Page' ) ) {
 		 * @var Plugin_Core
 		 */
 		private $core;
+
+		/**
+		 * The sections, shown as tabs.
+		 *
+		 * @since 2.8.0
+		 *
+		 * @var array
+		 */
+		private $sections = array();
 
 		/**
 		 * Settings_Page constructor.
@@ -80,6 +90,7 @@ if ( ! class_exists( 'FROU\Admin_Pages\Settings_Page' ) ) {
 				),
 			);
 			$sections = apply_filters( 'frou_admin_sections', $sections );
+			$this->sections = $sections;
 			$this->settings_api->set_sections( $sections );
 
 			// Fields
@@ -91,6 +102,11 @@ if ( ! class_exists( 'FROU\Admin_Pages\Settings_Page' ) ) {
 
 			//initialize settings
 			$this->settings_api->admin_init();
+
+			// Who can open this page can save it. WordPress asks for "manage_options" by default.
+			foreach ( $sections as $section ) {
+				add_filter( 'option_page_capability_' . $section['id'], array( __CLASS__, 'get_capability' ) );
+			}
 		}
 
 		/**
@@ -122,17 +138,12 @@ if ( ! class_exists( 'FROU\Admin_Pages\Settings_Page' ) ) {
 		 * @since   2.0.0
 		 */
 		function admin_menu() {
-			//WPFactory_Admin_Menu::get_instance()->get_menu_slug()
-			/*add_options_page( __('File renaming','file-renaming-on-upload'), __('File renaming','file-renaming-on-upload'), 'edit_users', 'file-renaming-on-upload', array(
-				$this,
-				'plugin_page',
-			) );*/
 			$admin_menu = \WPFactory\WPFactory_Admin_Menu\WPFactory_Admin_Menu::get_instance();
 			\add_submenu_page(
 				$admin_menu->get_menu_slug(),
 				__( 'File Renaming', 'file-renaming-on-upload' ),
 				__( 'File Renaming', 'file-renaming-on-upload' ),
-				class_exists( 'WooCommerce' ) ? 'manage_woocommerce' : 'manage_options',
+				self::get_capability(),
 				'file-renaming-on-upload',
 				array( $this, 'plugin_page' ),
 				30
@@ -146,12 +157,66 @@ if ( ! class_exists( 'FROU\Admin_Pages\Settings_Page' ) ) {
 		 * @since   2.0.0
 		 */
 		function plugin_page() {
-			echo '<div class="wrap">';
-			echo '<h2>' . esc_html__( 'File Renaming on Upload', 'file-renaming-on-upload' ) . '</h2>';
-			$this->settings_api->show_navigation();
-			do_action('frou_admin_notices');
+			$tabs = array();
+			foreach ( $this->sections as $section ) {
+				$tabs[] = array(
+					'id'    => $section['id'] . '-tab',
+					'url'   => '#' . $section['id'],
+					'title' => $section['title'],
+				);
+			}
+			Assets::output_header( $tabs );
+			$is_free = (bool) apply_filters( 'frou_is_free_version', true );
+
+			echo '<div class="wrap frou"><hr class="wp-header-end">';
+			settings_errors();
+			do_action( 'frou_admin_notices' );
+			echo '<div class="frou-layout' . ( $is_free ? ' has-pro-box' : '' ) . '">';
 			$this->settings_api->show_forms();
-			echo '</div>';
+			if ( $is_free ) {
+				$this->output_pro_box();
+			}
+			echo '</div></div>';
+		}
+
+		/**
+		 * Who can open the settings.
+		 *
+		 * @version 2.8.0
+		 * @since   2.8.0
+		 *
+		 * @return string
+		 */
+		public static function get_capability() {
+			return class_exists( 'WooCommerce' ) ? 'manage_woocommerce' : 'manage_options';
+		}
+
+		/**
+		 * What Pro adds. Only shown in the free version.
+		 *
+		 * @version 2.8.0
+		 * @since   2.8.0
+		 */
+		protected function output_pro_box() {
+			$items = array(
+				__( 'Rename photos that are already in your library, and see every new name first', 'file-renaming-on-upload' ),
+				__( 'Undo a rename, for one photo or a whole run', 'file-renaming-on-upload' ),
+				__( 'Links in posts, page builders and downloads follow the new name', 'file-renaming-on-upload' ),
+				__( 'Old photo addresses lead to the new one', 'file-renaming-on-upload' ),
+				__( 'AI names and alt texts for many photos at once', 'file-renaming-on-upload' ),
+				__( 'More rules: product SKU, categories, custom fields and more', 'file-renaming-on-upload' ),
+			);
+			?>
+			<div class="frou-card frou-pro-box">
+				<h2><?php esc_html_e( 'Do more with Pro', 'file-renaming-on-upload' ); ?></h2>
+				<ul>
+					<?php foreach ( $items as $item ) { ?>
+						<li><?php echo esc_html( $item ); ?></li>
+					<?php } ?>
+				</ul>
+				<a class="button button-primary" href="<?php echo esc_url( Assets::pro_url( 'settings' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get Pro', 'file-renaming-on-upload' ); ?></a>
+			</div>
+			<?php
 		}
 
 		/**

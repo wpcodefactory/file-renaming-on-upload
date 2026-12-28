@@ -7,18 +7,18 @@ namespace Composer\Autoload;
 class ComposerStaticInit899afcbf99c41bc2b42ca936f40efdf1
 {
     public static $files = array (
-        '20872bbaff0e3115cc7db5ab4a7d607e' => __DIR__ . '/..' . '/wpfactory/wpfactory-promoting-notice/src/php/functions.php',
+        'c9e94061304adc4c944e07a363eaeb28' => __DIR__ . '/..' . '/wpfactory/wpfactory-ai/wpfactory-ai.php',
     );
 
     public static $prefixLengthsPsr4 = array (
-        'P' => 
+        'P' =>
         array (
             'Pablo_Pacheco\\WP_Namespace_Autoloader\\' => 38,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'Pablo_Pacheco\\WP_Namespace_Autoloader\\' => 
+        'Pablo_Pacheco\\WP_Namespace_Autoloader\\' =>
         array (
             0 => __DIR__ . '/..' . '/pablo-sg-pacheco/wp-namespace-autoloader/src',
         ),
@@ -26,7 +26,6 @@ class ComposerStaticInit899afcbf99c41bc2b42ca936f40efdf1
 
     public static $classMap = array (
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
-        'WPFactory\\Promoting_Notice\\Core' => __DIR__ . '/..' . '/wpfactory/wpfactory-promoting-notice/src/php/class-core.php',
         'WPFactory\\WPFactory_Admin_Menu\\Plugin_Icon' => __DIR__ . '/..' . '/wpfactory/wpfactory-admin-menu/src/php/class-plugin-icon.php',
         'WPFactory\\WPFactory_Admin_Menu\\Singleton' => __DIR__ . '/..' . '/wpfactory/wpfactory-admin-menu/src/php/trait-singleton.php',
         'WPFactory\\WPFactory_Admin_Menu\\WC_Settings_Menu_Item_Swapper' => __DIR__ . '/..' . '/wpfactory/wpfactory-admin-menu/src/php/class-wc-settings-menu-item-swapper.php',

@@ -6,5 +6,5 @@ $vendorDir = dirname(__DIR__);
 $baseDir = dirname($vendorDir);
 
 return array(
-    '20872bbaff0e3115cc7db5ab4a7d607e' => $vendorDir . '/wpfactory/wpfactory-promoting-notice/src/php/functions.php',
+    'c9e94061304adc4c944e07a363eaeb28' => $vendorDir . '/wpfactory/wpfactory-ai/wpfactory-ai.php',
 );

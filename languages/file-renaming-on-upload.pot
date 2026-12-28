@@ -1,44 +1,88 @@
-#, fuzzy
+# Copyright (C) 2026 WPFactory
+# This file is distributed under the GPL-3.0.
 msgid ""
 msgstr ""
-"Project-Id-Version: File renaming on upload\n"
-"POT-Creation-Date: 2021-10-14 19:34-0300\n"
-"PO-Revision-Date: 2017-01-17 13:05-0200\n"
-"Last-Translator: \n"
-"Language-Team: Pablo S G Pacheco\n"
-"Language: en\n"
+"Project-Id-Version: Rename Media Files: Improve Your SEO\n"
+"Report-Msgid-Bugs-To: https://wpfactory.com/\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.1.1\n"
-"X-Poedit-Basepath: ..\n"
+"POT-Creation-Date: 2026-12-28T10:16:01+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Poedit-KeywordsList: __;_e;__ngettext:1,2;_n:1,2;__ngettext_noop:1,2;"
-"_n_noop:1,2;_c;_nc:4c,1,2;_x:1,2c;_nx:4c,1,2;_nx_noop:4c,1,2;_ex:1,2c;"
-"esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;eschtml_e;"
-"esc_html_x:1,2c;esc_html_e\n"
-"X-Poedit-SearchPath-0: classes\n"
-"X-Poedit-SearchPath-1: file-renaming-on-upload.php\n"
-"X-Poedit-SearchPath-2: readme.txt\n"
+"X-Domain: file-renaming-on-upload\n"
 
-#: classes/Admin_Pages/class-settings-page.php:71
+#: classes/Admin_Pages/class-example.php:96
+msgid "Red Dress"
+msgstr ""
+
+#. translators: %s: file name.
+#: classes/Admin_Pages/class-example.php:114
+msgid "Example: %s keeps its name with these settings."
+msgstr ""
+
+#. translators: %s: file name.
+#: classes/Admin_Pages/class-example.php:120
+msgid "Example: %s becomes"
+msgstr ""
+
+#. translators: %s: page title.
+#: classes/Admin_Pages/class-example.php:126
+msgid "on a page called \"%s\""
+msgstr ""
+
+#. translators: %s: page title.
+#: classes/Admin_Pages/class-example.php:127
+msgid "in the media library"
+msgstr ""
+
+#: classes/Admin_Pages/class-settings-page.php:81
 msgid "General Settings"
 msgstr ""
 
-#: classes/Admin_Pages/class-settings-page.php:75
+#: classes/Admin_Pages/class-settings-page.php:85
 msgid "Rules"
 msgstr ""
 
-#: classes/Admin_Pages/class-settings-page.php:79
+#: classes/Admin_Pages/class-settings-page.php:89
 msgid "Advanced"
 msgstr ""
 
-#: classes/Admin_Pages/class-settings-page.php:125
-msgid "File renaming"
+#: classes/Admin_Pages/class-settings-page.php:144
+#: classes/Admin_Pages/class-settings-page.php:145
+msgid "File Renaming"
 msgstr ""
 
-#: classes/Admin_Pages/class-settings-page.php:139
-msgid "File Renaming on upload"
+#: classes/Admin_Pages/class-settings-page.php:202
+msgid "Rename photos that are already in your library, and see every new name first"
+msgstr ""
+
+#: classes/Admin_Pages/class-settings-page.php:203
+msgid "Undo a rename, for one photo or a whole run"
+msgstr ""
+
+#: classes/Admin_Pages/class-settings-page.php:204
+msgid "Links in posts, page builders and downloads follow the new name"
+msgstr ""
+
+#: classes/Admin_Pages/class-settings-page.php:205
+msgid "Old photo addresses lead to the new one"
+msgstr ""
+
+#: classes/Admin_Pages/class-settings-page.php:206
+msgid "AI names and alt texts for many photos at once"
+msgstr ""
+
+#: classes/Admin_Pages/class-settings-page.php:207
+msgid "More rules: product SKU, categories, custom fields and more"
+msgstr ""
+
+#: classes/Admin_Pages/class-settings-page.php:211
+msgid "Do more with Pro"
+msgstr ""
+
+#: classes/Admin_Pages/class-settings-page.php:217
+msgid "Get Pro"
 msgstr ""
 
 #: classes/Options/Advanced/class-ignore-empty-extensions-option.php:69
@@ -50,10 +94,7 @@ msgid "Does not rename files without extension"
 msgstr ""
 
 #: classes/Options/Advanced/class-ignore-empty-extensions-option.php:71
-msgid ""
-"If you have to upload files without extensions uncheck this option, but "
-"it may create unpredictable incompatibility issues with third party "
-"plugins and themes\n"
+msgid "Other plugins use names without an extension for their own data. Turn this off only if you upload such files."
 msgstr ""
 
 #: classes/Options/Advanced/class-ignore-extensions-option.php:69
@@ -82,8 +123,7 @@ msgid "Ignores filename only when extension cannot be found"
 msgstr ""
 
 #: classes/Options/Advanced/class-ignore-filenames-option.php:92
-msgid ""
-"If you have issues with some other plugins try to unmark this option"
+msgid "Turn this off only if another plugin has a problem with renamed files."
 msgstr ""
 
 #: classes/Options/General/class-enable-option.php:60
@@ -94,26 +134,24 @@ msgstr ""
 msgid "Enable the plugin"
 msgstr ""
 
-#: classes/Options/General/class-filename-structure-option.php:119
+#: classes/Options/General/class-filename-structure-option.php:114
 msgid "Filename structure"
 msgstr ""
 
-#: classes/Options/General/class-filename-structure-option.php:120
-msgid ""
-"Manages the filename structure using rules. If you want only the "
-"original filename, leave it as <b>{filename}.</b>"
+#: classes/Options/General/class-filename-structure-option.php:115
+msgid "How the new name is built. Put rules in the order you want. For only the cleaned file name, use <b>{filename}</b>."
 msgstr ""
 
-#: classes/Options/General/class-filename-structure-option.php:120
+#: classes/Options/General/class-filename-structure-option.php:115
 msgid "Rules available:"
 msgstr ""
 
-#: classes/Options/General/class-filename-structure-option.php:126
-msgid "Character(s) used to separate rules"
+#: classes/Options/General/class-filename-structure-option.php:121
+msgid "Between two rules"
 msgstr ""
 
-#: classes/Options/General/class-filename-structure-option.php:133
-msgid "Max length"
+#: classes/Options/General/class-filename-structure-option.php:128
+msgid "Longest name, without the extension"
 msgstr ""
 
 #: classes/Options/General/class-gutenberg-title-fix-option.php:92
@@ -121,143 +159,150 @@ msgid "Gutenberg title fix"
 msgstr ""
 
 #: classes/Options/General/class-gutenberg-title-fix-option.php:93
-msgid "Fix empty title on Gutenberg attachment upload"
+msgid "Give photos uploaded in the block editor a title"
 msgstr ""
 
 #: classes/Options/General/class-gutenberg-title-fix-option.php:94
-msgid ""
-"The attachment uploaded from Gutenberg editor will have the post title "
-"set from the original filename."
+msgid "The title is the original file name."
 msgstr ""
 
-#: classes/Options/General/class-permalink-update-option.php:146
+#: classes/Options/General/class-permalink-update-option.php:151
 msgid "Update permalink"
 msgstr ""
 
-#: classes/Options/General/class-permalink-update-option.php:147
-msgid ""
-"Update permalinks from new added attachment based on the filename "
-"structure"
+#: classes/Options/General/class-permalink-update-option.php:152
+msgid "The attachment page of a new photo gets the new name in its address too"
 msgstr ""
 
-#: classes/Options/Rules/class-datetime-option.php:121
+#: classes/Options/Rules/class-datetime-option.php:125
 msgid "Datetime"
 msgstr ""
 
-#: classes/Options/Rules/class-datetime-option.php:122
+#: classes/Options/Rules/class-datetime-option.php:126
 msgid "Enables Datetime rule"
 msgstr ""
 
-#: classes/Options/Rules/class-datetime-option.php:123
-msgid "Gets the current date and time."
+#: classes/Options/Rules/class-datetime-option.php:127
+msgid "The moment of the upload."
 msgstr ""
 
-#: classes/Options/Rules/class-datetime-option.php:129
+#. translators: %s is a URL to the PHP date format documentation.
+#: classes/Options/Rules/class-datetime-option.php:134
 msgid "Datetime format "
 msgstr ""
 
-#: classes/Options/Rules/class-datetime-option.php:129
-#, php-format
+#. translators: %s is a URL to the PHP date format documentation.
+#: classes/Options/Rules/class-datetime-option.php:134
 msgid "You can see more formats <a target=\"_blank\" href=\"%s\">here</a>"
 msgstr ""
 
-#: classes/Options/Rules/class-datetime-option.php:129
-#, php-format
+#. translators: %s is the formatted date/time result.
+#: classes/Options/Rules/class-datetime-option.php:134
 msgid "Result: <b>%s</b>"
 msgstr ""
 
-#: classes/Options/Rules/class-filename-option.php:369
+#: classes/Options/Rules/class-filename-option.php:362
 msgid "Filename"
 msgstr ""
 
-#: classes/Options/Rules/class-filename-option.php:370
+#: classes/Options/Rules/class-filename-option.php:363
 msgid "Enables filename rule"
 msgstr ""
 
-#: classes/Options/Rules/class-filename-option.php:377
+#: classes/Options/Rules/class-filename-option.php:364
+msgid "The name the file has on your computer, cleaned up with the choices below."
+msgstr ""
+
+#: classes/Options/Rules/class-filename-option.php:371
 msgid "Convert"
 msgstr ""
 
-#: classes/Options/Rules/class-filename-option.php:387
+#: classes/Options/Rules/class-filename-option.php:381
 msgid "Characters"
 msgstr ""
 
-#: classes/Options/Rules/class-filename-option.php:387
-msgid ""
-"Converts special characters by their ASCII replacement, fixing accents "
-"and some other special characters"
+#: classes/Options/Rules/class-filename-option.php:381
+msgid "Changes letters with accents into plain letters, for example \"café\" into \"cafe\""
 msgstr ""
 
-#: classes/Options/Rules/class-filename-option.php:388
+#: classes/Options/Rules/class-filename-option.php:382
 msgid "Lowercase"
 msgstr ""
 
-#: classes/Options/Rules/class-filename-option.php:388
-msgid "Converts all filename characters to lowercase"
+#: classes/Options/Rules/class-filename-option.php:382
+msgid "Makes all letters small"
 msgstr ""
 
-#: classes/Options/Rules/class-filename-option.php:389
-#: classes/Options/Rules/class-post-title-option.php:92
+#: classes/Options/Rules/class-filename-option.php:383
+#: classes/Options/Rules/class-post-title-option.php:97
 msgid "Post title"
 msgstr ""
 
-#: classes/Options/Rules/class-filename-option.php:389
-msgid "Converts filename to post title whenever it is possible"
+#: classes/Options/Rules/class-filename-option.php:383
+msgid "Uses the title of the page or product instead of the file name, when there is one"
+msgstr ""
+
+#: classes/Options/Rules/class-filename-option.php:388
+msgid "Spaces become a dash. These characters too"
+msgstr ""
+
+#: classes/Options/Rules/class-filename-option.php:388
+msgid "(put a space between them)."
 msgstr ""
 
 #: classes/Options/Rules/class-filename-option.php:394
-msgid "Besides whitespaces, converts the following characters to a dash"
+msgid "How accents are changed. Try the other one if letters of your language come out wrong."
 msgstr ""
 
-#: classes/Options/Rules/class-filename-option.php:394
-msgid "(space separated)."
+#: classes/Options/Rules/class-filename-option.php:397
+msgid "WordPress (recommended)"
 msgstr ""
 
-#: classes/Options/Rules/class-filename-option.php:400
-msgid "Character conversion method."
+#. translators: %s is an optional "Disabled on the server" notice appended when the Transliterator extension is unavailable.
+#: classes/Options/Rules/class-filename-option.php:399
+msgid "PHP Transliterator, also for Greek, Cyrillic and other alphabets%s"
 msgstr ""
 
-#: classes/Options/Rules/class-filename-option.php:403
-msgid "Remove Accents: remove_accents()"
+#. translators: %s is an optional "Disabled on the server" notice appended when the Transliterator extension is unavailable.
+#: classes/Options/Rules/class-filename-option.php:399
+msgid "not available on your server"
 msgstr ""
 
-#: classes/Options/Rules/class-filename-option.php:404
-#, php-format
-msgid "Transliterator: transliterate()%s"
-msgstr ""
-
-#: classes/Options/Rules/class-filename-option.php:404
-msgid "Disabled on the server"
-msgstr ""
-
-#: classes/Options/Rules/class-filename-option.php:411
+#: classes/Options/Rules/class-filename-option.php:406
 msgid "Remove"
 msgstr ""
 
-#: classes/Options/Rules/class-filename-option.php:418
-msgid "All non ASCII characters"
+#: classes/Options/Rules/class-filename-option.php:413
+msgid "Everything except plain letters, digits and signs (recommended)"
 msgstr ""
 
-#: classes/Options/Rules/class-filename-option.php:419
-msgid "Specific characters"
+#: classes/Options/Rules/class-filename-option.php:414
+msgid "Only these characters"
 msgstr ""
 
-#: classes/Options/Rules/class-filename-option.php:430
+#: classes/Options/Rules/class-filename-option.php:425
 msgid "Truncate"
 msgstr ""
 
-#: classes/Options/Rules/class-filename-option.php:434
-msgid ""
-"Max length of a filename. Leave it empty if you do not want to use this "
-"feature."
+#: classes/Options/Rules/class-filename-option.php:429
+msgid "Longest length of {filename}. Leave it empty for no limit."
 msgstr ""
 
-#: classes/Options/Rules/class-post-title-option.php:93
+#: classes/Options/Rules/class-post-title-option.php:98
 msgid "Enables post title rule"
 msgstr ""
 
-#: classes/Options/Rules/class-post-title-option.php:94
-msgid "Adds post title whenever it is possible"
+#: classes/Options/Rules/class-post-title-option.php:99
+msgid "The title of the page, post or product you upload the photo to. Photos uploaded in the media library have none."
+msgstr ""
+
+#: classes/Options/Rules/class-post-title-option.php:105
+msgid "Use filename on empty title"
+msgstr ""
+
+#. translators: %s is replaced with the {filename} rule placeholder.
+#: classes/Options/Rules/class-post-title-option.php:107
+msgid "Without a title, %s is used in its place. If your structure has both rules, the name then appears twice."
 msgstr ""
 
 #: classes/Options/Rules/class-siteurl-option.php:122
@@ -268,30 +313,134 @@ msgstr ""
 msgid "Enables site URL rule"
 msgstr ""
 
-#: classes/Options/Rules/class-siteurl-option.php:130
-msgid "The site URL (Change it the way you like)"
+#: classes/Options/Rules/class-siteurl-option.php:124
+msgid "Your site or brand name in every file name."
 msgstr ""
 
-#: classes/class-plugin-core.php:213
-msgid "File Renaming on upload Pro"
+#: classes/Options/Rules/class-siteurl-option.php:131
+msgid "The text to use. You can write your brand name here."
 msgstr ""
 
-#: classes/class-plugin-core.php:214
-msgid ""
-"Unlock more options with <a href=\"%pro_version_url%\" target=\"_blank"
-"\"><strong>%pro_version_title%</strong></a>"
+#: classes/WeDevs/class-settings-api.php:198
+msgid "You do not have permission to perform this action."
 msgstr ""
 
-#: classes/class-plugin-core.php:215
-msgid "Upgrade to Pro version"
+#: classes/WeDevs/class-settings-api.php:231
+msgid "Invalid option name."
 msgstr ""
 
-#: file-renaming-on-upload.php:18
-msgid ""
-"Fixes file uploads with accents and special characters by renaming "
-"them. It also improves your SEO."
+#: classes/class-ai.php:97
+msgid "AI"
 msgstr ""
 
-#: file-renaming-on-upload.php:61
-msgid "Settings"
+#: classes/class-ai.php:100
+msgid "Suggest name and alt text"
 msgstr ""
+
+#: classes/class-ai.php:138
+msgid "Looking at the photo..."
+msgstr ""
+
+#: classes/class-ai.php:139
+msgid "Saving..."
+msgstr ""
+
+#: classes/class-ai.php:140
+msgid "File name"
+msgstr ""
+
+#: classes/class-ai.php:141
+msgid "Alt text"
+msgstr ""
+
+#. translators: %s: the alt text the photo has now.
+#: classes/class-ai.php:143
+msgid "Replace the alt text it has now: \"%s\""
+msgstr ""
+
+#. translators: %s: the alt text the photo has now.
+#: classes/class-ai.php:144
+msgid "Apply"
+msgstr ""
+
+#: classes/class-ai.php:145
+msgid "Cancel"
+msgstr ""
+
+#: classes/class-ai.php:146
+msgid "Renaming a photo that is already in the library is part of Pro. You can also use this name before you upload the photo again."
+msgstr ""
+
+#: classes/class-ai.php:147
+msgid "Something went wrong. Nothing was changed. Try again."
+msgstr ""
+
+#: classes/class-ai.php:193
+msgid "Saved. The photo has its new name."
+msgstr ""
+
+#: classes/class-ai.php:193
+msgid "Saved."
+msgstr ""
+
+#: classes/class-ai.php:193
+msgid "Nothing to change."
+msgstr ""
+
+#: classes/class-ai.php:213
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: classes/class-ai.php:395
+msgid "Connect your site to WPFactory AI first. You get 100 free credits a month."
+msgstr ""
+
+#: classes/class-ai.php:397
+msgid "Connect"
+msgstr ""
+
+#: classes/class-ai.php:400
+msgid "Ask a site administrator to connect WPFactory AI."
+msgstr ""
+
+#: classes/class-ai.php:404
+msgid "You are out of AI credits."
+msgstr ""
+
+#: classes/class-ai.php:406
+msgid "Buy credits"
+msgstr ""
+
+#: classes/class-ai.php:409
+msgid "Ask a site administrator to add AI credits."
+msgstr ""
+
+#: classes/class-ai.php:411
+msgid "AI cannot read this kind of file."
+msgstr ""
+
+#: classes/class-ai.php:417
+msgid "AI had no suggestion for this photo. Nothing was charged."
+msgstr ""
+
+#: classes/class-ai.php:418
+msgid "AI had no suggestion for this photo."
+msgstr ""
+
+#. translators: %s: version number.
+#: classes/class-assets.php:117
+msgid "Version %s"
+msgstr ""
+
+#: classes/class-assets.php:123
+msgid "AI credits"
+msgstr ""
+
+#: classes/class-assets.php:125
+msgid "Documentation"
+msgstr ""
+
+#: classes/class-assets.php:126
+msgid "Support"
+msgstr ""
+

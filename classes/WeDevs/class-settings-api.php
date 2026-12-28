@@ -9,6 +9,8 @@
 
 namespace FROU\WeDevs;
 
+use FROU\Assets;
+
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -52,6 +54,12 @@ if ( ! class_exists( 'FROU\WeDevs\Settings_Api' ) ) {
 			$page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '';
 			if ( 'file-renaming-on-upload' === $page ) {
 				parent::admin_enqueue_scripts();
+				Assets::style( 'frou-admin' );
+				Assets::script( 'frou-settings', array( 'jquery' ) );
+				wp_localize_script( 'frou-settings', 'frouSettings', array(
+					'url'   => admin_url( 'admin-ajax.php' ),
+					'nonce' => wp_create_nonce( 'frou_example' ),
+				) );
 			}
 		}
 
@@ -289,114 +297,7 @@ if ( ! class_exists( 'FROU\WeDevs\Settings_Api' ) ) {
 		 * @since   1.0.0
 		 */
 		function _style_fix() {
-			global $wp_version;
-
-			if ( version_compare( $wp_version, '3.8', '<=' ) ):
-				?>
-				<style type="text/css">
-					/** WordPress 3.8 Fix **/
-					.form-table th {
-						padding: 20px 10px;
-					}
-
-					#wpbody-content .metabox-holder {
-						padding-top: 5px;
-					}
-				</style>
-			<?php
-			endif;
-
-			?>
-			<style type="text/css">
-				.frou-title-field {
-					font-weight: bold;
-					/*margin-bottom:-15px;*/
-					/*margin-top:10px;
-					margin-bottom:-9px;*/
-					color: #888;
-				}
-
-				[id*="frou_"] .progress_bar_field .bar {
-					background: #ccc;
-					width: 100%;
-					height: 35px;
-					position: relative;
-				}
-
-				[id*="frou_"] .progress_bar_field .percent-fill {
-					content: ' ';
-					position: absolute;
-					left: 0;
-					top: 0;
-					width: 0;
-					height: 100%;
-					background: #00cb00;
-					z-index: 2;
-					transition: all 1s ease-in-out;
-				}
-
-				[id*="frou_"] .progress_bar_field .absolute-value {
-					/*margin:0 10px 0 0px;*/
-					color: #116d01;
-					display: inline-block;
-					float: left;
-					margin: 0 0 0 15px;
-				}
-
-				[id*="frou_"] .progress_bar_field .percent-value {
-					float: right;
-					display: inline-block;
-					margin: 0 15px 0 0;
-				}
-
-				[id*="frou_"] .progress_bar_field .values {
-					position: absolute;
-					z-index: 3;
-					display: block;
-					left: 0;
-					top: 0;
-					font-weight: bold;
-					line-height: 32px;
-					font-size: 19px;
-					color: #fff;
-					width: 100%;
-					text-align: center;
-					height: 100%;
-					transition: all 1s ease-in-out;
-				}
-
-				[id*="frou_"] .desc_secondary {
-					color: #888;
-					margin-top: 5px;
-				}
-
-				[id*="frou_"] h2 {
-					font-weight: bold;
-					display: none;
-				}
-
-				[id*="frou_"] .form-table td fieldset label {
-					margin: 0 !important;
-				}
-
-				[id*="frou_"] .form-table th label {
-					font-weight: bold;
-					color: #333;
-					font-size: 14px;
-				}
-			</style>
-			<script>
-				// Activate correct tab
-				jQuery( document ).ready( function ( $ ) {
-					if ( window.location.hash ) {
-						var tab = $( 'a[href="' + window.location.hash + '"]' );
-						if ( tab.length ) {
-							tab.click();
-						}
-					}
-				} )
-			</script>
-			<?php
+			// The look is in assets/css/frou-admin.css.
 		}
 
 		/**
@@ -518,6 +419,8 @@ if ( ! class_exists( 'FROU\WeDevs\Settings_Api' ) ) {
 			$html .= $this->get_field_description_full( $args );
 
 			echo wp_kses( $html, $this->get_settings_field_allowed_html() );
+
+			do_action( 'frou_after_text_field', $args );
 		}
 
 		/**
@@ -596,15 +499,19 @@ if ( ! class_exists( 'FROU\WeDevs\Settings_Api' ) ) {
 				<?php foreach ( $this->settings_sections as $form ) { ?>
 					<div id="<?php echo esc_attr( $form['id'] ); ?>" class="group" style="display: none;">
 						<form method="post" action="options.php">
+							<div class="frou-card">
 							<?php
 							do_action( 'wsa_form_top_' . $form['id'], $form );
 							settings_fields( $form['id'] );
 							do_settings_sections( $form['id'] );
 							do_action( 'wsa_form_bottom_' . $form['id'], $form );
+							?>
+							</div>
+							<?php
 							if ( isset( $this->settings_fields[ $form['id'] ] ) ):
 								?>
-								<div style="padding-left: 0px">
-									<?php submit_button(); ?>
+								<div class="frou-actions">
+									<?php submit_button( '', 'primary', 'submit', false ); ?>
 								</div>
 							<?php endif; ?>
 						</form>
@@ -613,6 +520,27 @@ if ( ! class_exists( 'FROU\WeDevs\Settings_Api' ) ) {
 			</div>
 			<?php
 			$this->script();
+		}
+
+		/**
+		 * The id of the field a label belongs to.
+		 *
+		 * @version 2.8.0
+		 * @since   2.8.0
+		 *
+		 * @param   string  $type
+		 * @param   string  $section
+		 * @param   string  $name
+		 * @param   string  $label
+		 *
+		 * @return string
+		 */
+		protected function get_label_target( $type, $section, $name, $label ) {
+			if ( '' === $label || in_array( $type, array( 'title', 'radio', 'multicheck', 'progress_bar' ), true ) ) {
+				return '';
+			}
+
+			return ( 'checkbox' === $type ? 'wpuf-' : '' ) . "{$section}[{$name}]";
 		}
 
 		/**
@@ -641,7 +569,8 @@ if ( ! class_exists( 'FROU\WeDevs\Settings_Api' ) ) {
 					$callback = null;
 				}
 
-				add_settings_section( $section['id'], $section['title'], $callback, $section['id'] );
+				// The title is on the tab.
+				add_settings_section( $section['id'], '', $callback, $section['id'] );
 			}
 
 			//register settings fields
@@ -650,6 +579,9 @@ if ( ! class_exists( 'FROU\WeDevs\Settings_Api' ) ) {
 
 					$name     = $option['name'];
 					$type     = isset( $option['type'] ) ? $option['type'] : 'text';
+					if ( 'separator' === $type ) {
+						continue;
+					}
 					$label    = isset( $option['label'] ) ? $option['label'] : '';
 					$callback = isset( $option['callback'] ) ? $option['callback'] : array(
 						$this,
@@ -659,7 +591,7 @@ if ( ! class_exists( 'FROU\WeDevs\Settings_Api' ) ) {
 					$args = array(
 						'id'                 => $name,
 						'class'              => isset( $option['class'] ) ? $option['class'] : $name,
-						'label_for'          => "wpuf-{$section}[{$name}]",
+						'label_for'          => $this->get_label_target( $type, $section, $name, $label ),
 						'desc'               => isset( $option['desc'] ) ? $option['desc'] : '',
 						'desc_secondary'     => isset( $option['desc_secondary'] ) ? $option['desc_secondary'] : '',
 						'option_queue_count' => isset( $option['option_queue_count'] ) ? $option['option_queue_count'] : '',

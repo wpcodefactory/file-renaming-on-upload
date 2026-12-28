@@ -3,7 +3,7 @@ Contributors: wpcodefactory, omardabbas, karzin, anbinder, kousikmukherjeeli
 Tags: rename, seo, media, renaming, characters
 Stable tag: 2.7.2
 Requires at least: 5.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
@@ -82,9 +82,29 @@ Customize file renaming behavior with advanced filtering options. Choose to igno
 
 > “Very handy: Install the plugin, check some simple settings, forget about it because the job will now be done. Thank you very much! 🙂” – ⭐⭐⭐⭐⭐ [wpguillaume](https://wordpress.org/support/topic/very-handy-210/)
 
+### 🚀 Names and Alt Texts with AI ###
+
+Open a photo in the media library and press "Suggest name and alt text". AI looks at the photo and suggests a clear file name and an alt text. You check them, change what you want and save. You get 100 free AI credits a month. Nothing is sent before you connect your site and press the button.
+
 ## 🏆 Do More: PRO Version##
 
 For those who would like to go further and beyond, we have a premium version of [Rename Media Files: Improve Your SEO](https://wpfactory.com/item/file-renaming-on-upload-wordpress-plugin/?utm_source=wporg&utm_medium=organic&utm_campaign=readme) plugin.
+
+### 🏆 See Every New Name Before You Rename ###
+
+Media > Rename photos shows the name every photo has now and the name it gets. Change a name, tick the photos you want, and rename them in one go. Lock a photo that must keep its name.
+
+### 🏆 Undo a Rename ###
+
+Give one photo, or a whole run, its earlier names back.
+
+### 🏆 Links Follow the New Name ###
+
+Links in posts, products, page builders like Elementor, WooCommerce downloads and custom fields change with the photo. Visitors who open the old address of a photo are sent to the new one, so links from Google Images keep working.
+
+### 🏆 AI Names and Alt Texts for Many Photos ###
+
+Let AI suggest names and alt texts for the photos you tick, check the list, then save. Alt texts you wrote yourself stay as they are unless you tick the box to replace them.
 
 ### 🏆 Rename Media on Upload Based on ANYTHING ###
 
@@ -137,7 +157,7 @@ When uploading media files, the plugin offers options to auto-fill both ALT text
 ### 🏆 Compatibility with 3rd Party Plugins ###
 
 * [**Buddyboss**](https://www.buddyboss.com/platform/ "Buddyboss"): Disables profile upload renaming
-* [**Gravity forms**](https://www.buddyboss.com/platform/ "Gravity forms"): Handles issues with Gravity Forms entry exports
+* [**Gravity Forms**](https://www.gravityforms.com/ "Gravity Forms"): Handles issues with Gravity Forms entry exports
 * [**WPForms**](https://wpforms.com/ "WPForms"): Handles issues with WPForms file upload
 
 ___
@@ -241,19 +261,34 @@ Now you can use the filter **frou_sanitize_file_name** to create a custom functi
 = How can i contribute with code development? =
 Head over to the [File Renaming on Upload plugin GitHub Repository](https://github.com/pablo-sg-pacheco/file-renaming-on-upload) to find out how you can pitch in
 
+== External services ==
+
+This plugin can use WPFactory AI (https://ai.wpfactory.com), a service by WPFactory, for its AI features, paid with WPFactory credits. Nothing is sent until a site administrator connects the site on the AI Credits screen with an email address and a 6-digit code sent to it. When connecting, the site address and that email address are sent. After that, each AI request is sent when a user starts it: a small copy of the photo, its file name, the title of the page it was uploaded to and the language of the site. WPFactory AI passes it to Anthropic, its AI provider, to produce the answer. WPFactory AI keeps only numbers about each request (tokens, credits, time), never its content. Terms: https://wpfactory.com/terms-conditions/#wpfactory-ai Privacy: https://wpfactory.com/privacy-policy/#wpfactory-ai
+
 == Installation ==
 
 1. Upload the entire 'file-renaming-on-upload' folder to the '/wp-content/plugins/' directory
 2. Activate the plugin through the 'Plugins' menu in WordPress
-3. Start by visiting plugin settings at Settings > File Renaming
+3. Start by visiting plugin settings at WPFactory > File Renaming
 
 == Screenshots ==
 
-1. An exemple of a sanitized filename in Media Library
+1. An example of a sanitized filename in Media Library
 2. On general settings, setup how your filename will be, using the filename structure option where you have some rules at your disposal
 3. Setup how the rules will work on your filename
 
 == Changelog ==
+
+= 2.8.0 - DD/MM/YYYY =
+* New - AI can suggest a file name and an alt text for a photo. You check them before anything is saved.
+* New - The settings show a live example of the file name your rules give.
+* Improved - Cleaner settings screen, with a plain explanation for every rule.
+* Improved - New sites no longer get the file name twice when a photo has no page title. Existing sites keep their setting.
+* Fix - Names in Cyrillic, Japanese and other scripts without Latin letters no longer end up empty.
+* Fix - A "/" in the date format or site text no longer makes an upload fail.
+* Fix - Ignored extensions also cover upper-case extensions, like .JPG.
+* Fix - Shop managers can save the settings.
+* Dev - Tested up to WordPress 7.2.
 
 = 2.7.2 - 20/11/2026 =
 * Dev - Updated Admin Menu library to v1.1.4.

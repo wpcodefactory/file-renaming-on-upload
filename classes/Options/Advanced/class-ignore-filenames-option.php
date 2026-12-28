@@ -89,7 +89,7 @@ if ( ! class_exists( 'FROU\Options\Advanced\Ignore_Filenames_Option' ) ) {
 				array(
 					'name'           => $this->option_ignore_without_extension,
 					'desc'           => __( 'Ignores filename only when extension cannot be found', 'file-renaming-on-upload' ),
-					'desc_secondary' => __( 'If you have issues with some other plugins try to unmark this option', 'file-renaming-on-upload' ),
+					'desc_secondary' => __( 'Turn this off only if another plugin has a problem with renamed files.', 'file-renaming-on-upload' ),
 					'default'        => 'on',
 					'type'           => 'checkbox',
 				),

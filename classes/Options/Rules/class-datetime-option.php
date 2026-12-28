@@ -124,7 +124,7 @@ if ( ! class_exists( 'FROU\Options\Rules\Datetime_Option' ) ) {
 					'name'           => $this->option_id,
 					'label'          => __( 'Datetime', 'file-renaming-on-upload' ),
 					'desc'           => __( 'Enables Datetime rule', 'file-renaming-on-upload' ) . ' - ' . '<strong>{' . $this->option_id . '}</strong>',
-					'desc_secondary' => __( "Gets the current date and time.", 'file-renaming-on-upload' ),
+					'desc_secondary' => __( 'The moment of the upload.', 'file-renaming-on-upload' ),
 					'type'           => 'checkbox',
 					'default'        => 'no',
 				),

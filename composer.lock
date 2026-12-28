@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "04412e2279ad5a19657ea11379c19e34",
+    "content-hash": "f2a20b066d77caeaf99d31353e1fa7f8",
     "packages": [
         {
             "name": "pablo-sg-pacheco/wp-namespace-autoloader",
@@ -166,6 +166,40 @@
             "time": "2026-10-14T20:54:53+00:00"
         },
         {
+            "name": "wpfactory/wpfactory-ai",
+            "version": "1.8.0",
+            "source": {
+                "type": "git",
+                "url": "git@github.com:wpcodefactory/wpfactory-ai.git",
+                "reference": "d31d3ed264f9ba95c06e52c7c5bf506b5e8a0e1e"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/wpcodefactory/wpfactory-ai/zipball/d31d3ed264f9ba95c06e52c7c5bf506b5e8a0e1e",
+                "reference": "d31d3ed264f9ba95c06e52c7c5bf506b5e8a0e1e",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.4"
+            },
+            "type": "library",
+            "autoload": {
+                "files": [
+                    "wpfactory-ai.php"
+                ]
+            },
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "description": "WPFactory AI for WordPress plugins: connect a site with an email code, call AI with WPFactory credits, balance, refunds and usage. The newest bundled copy loads.",
+            "homepage": "https://ai.wpfactory.com",
+            "support": {
+                "source": "https://github.com/wpcodefactory/wpfactory-ai/tree/1.8.0",
+                "issues": "https://github.com/wpcodefactory/wpfactory-ai/issues"
+            },
+            "time": "2026-11-26T07:08:34+00:00"
+        },
+        {
             "name": "wpfactory/wpfactory-cross-selling",
             "version": "v1.1.7",
             "source": {
@@ -216,49 +250,20 @@
                 "issues": "https://github.com/wpcodefactory/wpfactory-cross-selling/issues"
             },
             "time": "2026-10-06T18:59:26+00:00"
-        },
-        {
-            "name": "wpfactory/wpfactory-promoting-notice",
-            "version": "v1.0.7",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/wpcodefactory/wpfactory-promoting-notice.git",
-                "reference": "c4e47db91f086daa24026383d730cab534f3eaa7"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/wpcodefactory/wpfactory-promoting-notice/zipball/c4e47db91f086daa24026383d730cab534f3eaa7",
-                "reference": "c4e47db91f086daa24026383d730cab534f3eaa7",
-                "shasum": ""
-            },
-            "type": "library",
-            "autoload": {
-                "classmap": [
-                    "src/php/"
-                ],
-                "files": [
-                    "src/php/functions.php"
-                ]
-            },
-            "support": {
-                "source": "https://github.com/wpcodefactory/wpfactory-promoting-notice/tree/v1.0.7",
-                "issues": "https://github.com/wpcodefactory/wpfactory-promoting-notice/issues"
-            },
-            "time": "2026-07-15T20:45:17+00:00"
         }
     ],
     "packages-dev": [],
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "tareq1988/wordpress-settings-api-class": 20,
-        "pablo-sg-pacheco/wp-namespace-autoloader": 20
+        "pablo-sg-pacheco/wp-namespace-autoloader": 20,
+        "tareq1988/wordpress-settings-api-class": 20
     },
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
         "php": ">=7.0"
     },
-    "platform-dev": [],
-    "plugin-api-version": "2.3.0"
+    "platform-dev": {},
+    "plugin-api-version": "2.11.0"
 }
