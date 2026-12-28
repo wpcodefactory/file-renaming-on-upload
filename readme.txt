@@ -1,7 +1,7 @@
 === Rename Media Files: Improve Your SEO ===
 Contributors: wpcodefactory, omardabbas, karzin, anbinder, kousikmukherjeeli
 Tags: rename, seo, media, renaming, characters
-Stable tag: 2.7.2
+Stable tag: 2.8.0
 Requires at least: 5.3
 Tested up to: 7.2
 Requires PHP: 7.0
@@ -279,7 +279,7 @@ This plugin can use WPFactory AI (https://ai.wpfactory.com), a service by WPFact
 
 == Changelog ==
 
-= 2.8.0 - DD/MM/YYYY =
+= 2.8.0 - 28/12/2026 =
 * New - AI can suggest a file name and an alt text for a photo. You check them before anything is saved.
 * New - The settings show a live example of the file name your rules give.
 * Improved - Cleaner settings screen, with a plain explanation for every rule.
