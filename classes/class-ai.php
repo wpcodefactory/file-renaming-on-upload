@@ -251,7 +251,7 @@ if ( ! class_exists( 'FROU\Ai' ) ) {
 
 			$request = array(
 				'model'       => (string) apply_filters( 'frou_ai_model', 'claude-haiku-5-5' ),
-				'max_tokens'  => 250,
+				'max_tokens'  => 400,
 				'system'      => implode( "\n", $rules ),
 				'tools'       => array(
 					array(
@@ -293,7 +293,9 @@ if ( ! class_exists( 'FROU\Ai' ) ) {
 			}
 			$name = isset( $input['name'] ) && is_string( $input['name'] ) ? self::clean_name( $input['name'] ) : '';
 			$alt  = isset( $input['alt'] ) && is_string( $input['alt'] ) ? trim( sanitize_text_field( $input['alt'] ) ) : '';
-			if ( '' === $name && '' === $alt ) {
+			// An answer that ran into the limit can stop in the middle of the alt text.
+			$cut_off = isset( $answer['message']['stop_reason'] ) && 'max_tokens' === $answer['message']['stop_reason'];
+			if ( $cut_off || ( '' === $name && '' === $alt ) ) {
 				$refund = empty( $answer['request_id'] ) ? null : wpfactory_ai()->refund( $answer['request_id'] );
 
 				return new \WP_Error( 'frou_ai_empty', '', array( 'refunded' => null !== $refund && ! is_wp_error( $refund ) ) );
