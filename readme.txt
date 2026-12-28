@@ -12,7 +12,7 @@ Enhance SEO and organize media effortlessly. Fix upload issues, sanitize & optim
 
 == Description ==
 
-> “One of the most important plugins on our site: Perfect plugin for our free stock photo website picjumbo. We’re using it for years to automatically rename our P001120.jpg photos to SEO-focused names like business-woman-using-a-computer-free-photo.jpg. This plugin really works! Thanks!” – ⭐⭐⭐⭐⭐  [viktorhanacek](https://wordpress.org/support/topic/one-of-the-most-important-plugins-on-our-site/)
+> “One of the most important plugins on our site: Perfect plugin for our free stock photo website picjumbo. We’re using it for years to automatically rename our P001120.jpg photos to SEO-focused names like business-woman-using-a-computer-free-photo.jpg. This plugin really works! Thanks!” - ⭐⭐⭐⭐⭐  [viktorhanacek](https://wordpress.org/support/topic/one-of-the-most-important-plugins-on-our-site/)
 
 [Main Page](https://wpfactory.com/item/file-renaming-on-upload-wordpress-plugin/?utm_source=wporg&utm_medium=organic&utm_campaign=readme "Main Page") | [Support Forum](https://wpfactory.com/support/item/file-renaming-on-upload-wordpress-plugin/?utm_source=wporg&utm_medium=organic&utm_campaign=readme "Support Forum") | [Documentation & How to](https://wpfactory.com/docs/file-renaming-on-upload-wordpress-plugin/?utm_source=wporg&utm_medium=organic&utm_campaign=readme "Documentation & How to")
 
@@ -78,9 +78,9 @@ Standardize all media & files characters on your website to lowercase for consis
 
 Customize file renaming behavior with advanced filtering options. Choose to ignore files with no extensions, specific file extensions, or filenames containing certain strings.
 
-> “Does the trick!: We needed a plugin to change the file name of images being uploaded to our site to a 100% predicable URL based on post slug and custom fields. This super simple plugin does the trick! The developer is super responsive and helpful too. We’re glad to have got the pro version.” – ⭐⭐⭐⭐⭐ [russs95](https://wordpress.org/support/topic/does-the-trick-86/)
+> “Does the trick!: We needed a plugin to change the file name of images being uploaded to our site to a 100% predicable URL based on post slug and custom fields. This super simple plugin does the trick! The developer is super responsive and helpful too. We’re glad to have got the pro version.” - ⭐⭐⭐⭐⭐ [russs95](https://wordpress.org/support/topic/does-the-trick-86/)
 
-> “Very handy: Install the plugin, check some simple settings, forget about it because the job will now be done. Thank you very much! 🙂” – ⭐⭐⭐⭐⭐ [wpguillaume](https://wordpress.org/support/topic/very-handy-210/)
+> “Very handy: Install the plugin, check some simple settings, forget about it because the job will now be done. Thank you very much! 🙂” - ⭐⭐⭐⭐⭐ [wpguillaume](https://wordpress.org/support/topic/very-handy-210/)
 
 ### 🚀 Names and Alt Texts with AI ###
 
@@ -163,15 +163,15 @@ When uploading media files, the plugin offers options to auto-fill both ALT text
 ___
 ## ❤️ User Testimonials: See What Others Are Saying!##
 
-> “Perfect plugin for our free stock photo website picjumbo. We're using it for years to automatically rename our P001120.jpg photos to SEO-focused names like business-woman-using-a-computer-free-photo.jpg. This plugin really works! Thanks!” – ⭐⭐⭐⭐⭐ [viktorhanacek](https://wpfactory.com/item/file-renaming-on-upload-wordpress-plugin/?utm_source=wporg&utm_medium=organic&utm_campaign=readme)
+> “Perfect plugin for our free stock photo website picjumbo. We're using it for years to automatically rename our P001120.jpg photos to SEO-focused names like business-woman-using-a-computer-free-photo.jpg. This plugin really works! Thanks!” - ⭐⭐⭐⭐⭐ [viktorhanacek](https://wpfactory.com/item/file-renaming-on-upload-wordpress-plugin/?utm_source=wporg&utm_medium=organic&utm_campaign=readme)
 
 > “This is really well done. No more telling clients to sanitize file names upfront.
 It also creates the correct two-letter form of the German umlauts äöüß -> ae oe ue ss.
-Perfect!” – ⭐⭐⭐⭐⭐ [DuchschererM](https://wpfactory.com/item/file-renaming-on-upload-wordpress-plugin/?utm_source=wporg&utm_medium=organic&utm_campaign=readme)
+Perfect!” - ⭐⭐⭐⭐⭐ [DuchschererM](https://wpfactory.com/item/file-renaming-on-upload-wordpress-plugin/?utm_source=wporg&utm_medium=organic&utm_campaign=readme)
 
-> “superb plugin, fantastic support.” – ⭐⭐⭐⭐⭐ [amanrajveer](https://wpfactory.com/item/file-renaming-on-upload-wordpress-plugin/?utm_source=wporg&utm_medium=organic&utm_campaign=readme)
+> “superb plugin, fantastic support.” - ⭐⭐⭐⭐⭐ [amanrajveer](https://wpfactory.com/item/file-renaming-on-upload-wordpress-plugin/?utm_source=wporg&utm_medium=organic&utm_campaign=readme)
 
-> “Must have plugin!: As WP-Expert i can tell you that this became one of my must have plugins! Wish i discovered this great plugin earlier! Perfect for converting customers weird filenames and improving search engine results.” – ⭐⭐⭐⭐⭐ [nicmare](https://wordpress.org/support/topic/must-have-plugin-231/)
+> “Must have plugin!: As WP-Expert i can tell you that this became one of my must have plugins! Wish i discovered this great plugin earlier! Perfect for converting customers weird filenames and improving search engine results.” - ⭐⭐⭐⭐⭐ [nicmare](https://wordpress.org/support/topic/must-have-plugin-231/)
 
 ___
 ## 💯 Why WPFactory?##
