@@ -279,6 +279,9 @@ This plugin can use WPFactory AI (https://ai.wpfactory.com), a service by WPFact
 
 == Changelog ==
 
+= 2.8.1 - DD/MM/YYYY =
+* Fix - Signs that break a photo address, like # or %, in the site text no longer end up in the file name.
+
 = 2.8.0 - 28/12/2026 =
 * New - AI can suggest a file name and an alt text for a photo. You check them before anything is saved.
 * New - The settings show a live example of the file name your rules give.

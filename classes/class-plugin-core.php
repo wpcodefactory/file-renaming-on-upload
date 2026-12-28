@@ -347,6 +347,24 @@ if ( ! class_exists( 'FROU\Plugin_Core' ) ) {
 		}
 
 		/**
+		 * Replaces the signs that break a web address with a dash. Names without such signs stay exactly as they are.
+		 *
+		 * @version 2.8.1
+		 * @since   2.8.1
+		 *
+		 * @param   string  $filename  Without extension.
+		 *
+		 * @return string
+		 */
+		protected function clean_signs( $filename ) {
+			if ( ! preg_match( '/[#?%"<>^`{}]/', $filename ) ) {
+				return $filename;
+			}
+
+			return trim( preg_replace( '/[\s-]*[#?%"<>^`{}][\s#?%"<>^`{}-]*/', '-', $filename ), '- ' );
+		}
+
+		/**
 		 * Translates rules.
 		 *
 		 * @version 2.0.0
@@ -758,6 +776,11 @@ if ( ! class_exists( 'FROU\Plugin_Core' ) ) {
 
 			// A slash would point to a folder that does not exist, and the upload would fail.
 			$filename = str_replace( array( '/', '\\' ), '-', $filename );
+
+			// Signs that break the address of a photo, for example from an SKU like "GR#12". Alt texts and titles keep them.
+			if ( apply_filters( 'frou_clean_signs', true ) ) {
+				$filename = $this->clean_signs( $filename );
+			}
 
 			// A name with nothing left, for example in Japanese or Cyrillic, would become a file with no name, like ".jpg".
 			if ( '' === trim( str_replace( $filename_arr['structure']['separator'], '', $filename ), " .-_" ) ) {
