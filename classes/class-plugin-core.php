@@ -68,6 +68,15 @@ if ( ! class_exists( 'FROU\Plugin_Core' ) ) {
 		public $upload_in_progress = false;
 
 		/**
+		 * True while WordPress 7.1+ receives a small size that the browser made of a photo.
+		 *
+		 * @since 2.8.0
+		 *
+		 * @var bool
+		 */
+		protected $photo_size_request = false;
+
+		/**
 		 * Names of the files uploaded in this request, before any change. Key: the saved file, value: the name on the user's computer.
 		 *
 		 * @since 2.8.0
@@ -168,6 +177,10 @@ if ( ! class_exists( 'FROU\Plugin_Core' ) ) {
 			// Scopes filename sanitization to actual uploads (upload or sideload), so unrelated sanitize_file_name calls are not modified.
 			add_filter( 'wp_handle_upload_prefilter', array( $this, 'set_upload_in_progress' ) );
 			add_filter( 'wp_handle_sideload_prefilter', array( $this, 'set_upload_in_progress' ) );
+
+			// The small sizes of a photo that is in the library already keep the name of that photo.
+			add_filter( 'rest_request_before_callbacks', array( $this, 'start_photo_size_request' ), 10, 2 );
+			add_filter( 'rest_request_after_callbacks', array( $this, 'end_photo_size_request' ), 10, 2 );
 
 			// Clear the flag when the upload fails too (see add_upload_error_cleanup()). These hooks exist since WordPress 5.7.
 			add_filter( 'wp_handle_upload_overrides', array( $this, 'add_upload_error_cleanup' ) );
@@ -437,6 +450,61 @@ if ( ! class_exists( 'FROU\Plugin_Core' ) ) {
 		}
 
 		/**
+		 * is_photo_size_handler.
+		 *
+		 * WordPress 7.1+ can make the small sizes of a photo in the browser and send each one on its own.
+		 * They already carry the new name of the photo, so the rules must not run on them again.
+		 *
+		 * @version 2.8.0
+		 * @since   2.8.0
+		 *
+		 * @param   array  $handler  REST route handler.
+		 *
+		 * @return bool
+		 */
+		protected function is_photo_size_handler( $handler ) {
+			return isset( $handler['callback'] ) && is_array( $handler['callback'] ) && isset( $handler['callback'][1] ) && 'sideload_item' === $handler['callback'][1];
+		}
+
+		/**
+		 * start_photo_size_request.
+		 *
+		 * @version 2.8.0
+		 * @since   2.8.0
+		 *
+		 * @param   mixed  $response
+		 * @param   array  $handler
+		 *
+		 * @return mixed
+		 */
+		public function start_photo_size_request( $response, $handler ) {
+			if ( $this->is_photo_size_handler( $handler ) ) {
+				$this->photo_size_request = true;
+			}
+
+			return $response;
+		}
+
+		/**
+		 * end_photo_size_request.
+		 *
+		 * @version 2.8.0
+		 * @since   2.8.0
+		 *
+		 * @param   mixed  $response
+		 * @param   array  $handler
+		 *
+		 * @return mixed
+		 */
+		public function end_photo_size_request( $response, $handler ) {
+			if ( $this->is_photo_size_handler( $handler ) ) {
+				$this->photo_size_request = false;
+			}
+
+			return $response;
+		}
+
+		/**
 		 * set_upload_in_progress.
 		 *
 		 * Marks the request as handling a file upload (or sideload), so filename
@@ -452,6 +520,10 @@ if ( ! class_exists( 'FROU\Plugin_Core' ) ) {
 		 * @return array
 		 */
 		public function set_upload_in_progress( $file ) {
+			if ( $this->photo_size_request ) {
+				return $file;
+			}
+
 			$this->upload_in_progress = true;
 
 			if ( is_array( $file ) && isset( $file['name'] ) && is_string( $file['name'] ) ) {

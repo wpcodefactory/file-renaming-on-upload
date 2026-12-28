@@ -286,6 +286,7 @@ This plugin can use WPFactory AI (https://ai.wpfactory.com), a service by WPFact
 * Improved - New sites no longer get the file name twice when a photo has no page title. Existing sites keep their setting.
 * Fix - Names in Cyrillic, Japanese and other scripts without Latin letters no longer end up empty.
 * Fix - A "/" in the date format or site text no longer makes an upload fail.
+* Fix - WordPress 7.1 and newer: the small sizes of a photo no longer get the name rules a second time.
 * Fix - Ignored extensions also cover upper-case extensions, like .JPG.
 * Fix - Shop managers can save the settings.
 * Dev - Tested up to WordPress 7.2.
